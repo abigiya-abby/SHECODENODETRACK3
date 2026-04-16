@@ -13,11 +13,12 @@ let books = [
   { ID: 5, Name: "Eleanor and Park", Author: "Rainbow Rowell", Price: 400, Amount: 2 },
 ];
 
+
 const findBookByID = (id) => books.find(book => book.ID === id);
 const findBookIndex = (id) => books.findIndex(book => book.ID === id);
 
 // ===== CREATE =====
-app.post("/", (req, res) => {
+app.post("/books", (req, res) => {
   const { Name, Author, Price, Amount } = req.body;
 
   if (!Name || !Author) {
@@ -43,7 +44,7 @@ app.post("/", (req, res) => {
 });
 
 // ===== READ ALL =====
-app.get("/", (req, res) => {
+app.get("/books", (req, res) => {
   res.status(200).json({
     count: books.length,
     books: books
@@ -51,7 +52,7 @@ app.get("/", (req, res) => {
 });
 
 // ===== READ ONE =====
-app.get("/", (req, res) => {
+app.get("/books/:id", (req, res) => {
   const bookID = parseInt(req.params.id);
   const book = findBookByID(bookID);
 
@@ -64,8 +65,8 @@ app.get("/", (req, res) => {
   res.status(200).json({ book });
 });
 
-// ===== PRICE UPDATE =====
-app.put("/", (req, res) => {
+// ===== UPDATE =====
+app.put("/books/:id", (req, res) => {
   const bookID = parseInt(req.params.id);
   const { Price, Amount } = req.body;
 
@@ -92,7 +93,7 @@ app.put("/", (req, res) => {
 });
 
 // ===== DELETE =====
-app.delete("/", (req, res) => {
+app.delete("/books/:id", (req, res) => {
   const bookID = parseInt(req.params.id);
   const index = findBookIndex(bookID);
 
